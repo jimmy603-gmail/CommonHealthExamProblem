@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>夜尿原因自我評估</title>
+<style>
+body { font-family:"Noto Sans TC", Arial, sans-serif; background:#f5f7fa; padding:20px; }
+.container { max-width:1000px; margin:auto; background:#fff; padding:30px; border-radius:12px; }
+h1 { margin-bottom:5px; }
+h2 { border-left:6px solid #4a90e2; padding-left:10px; margin-top:35px; }
+.option-group { display:flex; flex-wrap:wrap; gap:12px; margin-top:12px; }
+.option-group label { display:flex; align-items:center; gap:6px; background:#f1f5fb; padding:8px 14px; border-radius:20px; cursor:pointer; font-size:15px; white-space:nowrap; }
+.option-group input { transform:scale(1.2); }
+button { margin-top:20px; padding:14px 26px; font-size:16px; background:#4a90e2; color:white; border:none; border-radius:8px; cursor:pointer; }
+.copy-btn { background:#34a853; margin-left:10px; }
+.result { margin-top:30px; padding:20px; background:#eef4ff; border-radius:10px; }
+@media print { button { display:none; } }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🌙 夜尿反直覺自我評估</h1>
+<p>協助辨識目前夜尿最可能的影響機轉（非診斷）。</p>
+<form id="form">
+
+<h2>🚰 水份攝取時間錯位</h2>
+<div class="option-group">
+  <label><input type="checkbox" data-group="water"> 白天工作時常忘記喝水</label>
+  <label><input type="checkbox" data-group="water"> 一忙起來直到晚上才補水</label>
+  <label><input type="checkbox" data-group="water"> 晚上喝水讓我比較安心</label>
+  <label><input type="checkbox" data-group="water"> 睡前有固定補水習慣</label>
+  <label><input type="checkbox" data-group="water"> 白天喝水少但夜尿多</label>
+</div>
+
+<h2>🚨 膀胱過度警覺</h2>
+<div class="option-group">
+  <label><input type="checkbox" data-group="bladder"> 半夜尿量不多但一定要去</label>
+  <label><input type="checkbox" data-group="bladder"> 醒來就會想到尿</label>
+  <label><input type="checkbox" data-group="bladder"> 白天會先找廁所位置</label>
+  <label><input type="checkbox" data-group="bladder"> 緊張時尿意變明顯</label>
+  <label><input type="checkbox" data-group="bladder"> 上完仍覺得沒完全放鬆</label>
+</div>
+
+<h2>🌙 睡眠斷裂／先醒後尿</h2>
+<div class="option-group">
+  <label><input type="checkbox" data-group="sleep"> 本來就容易醒</label>
+  <label><input type="checkbox" data-group="sleep"> 先醒來才想到要尿</label>
+  <label><input type="checkbox" data-group="sleep"> 假日夜尿次數變少</label>
+  <label><input type="checkbox" data-group="sleep"> 半夜醒來不易再睡</label>
+  <label><input type="checkbox" data-group="sleep"> 睡醒仍覺得沒休息到</label>
+</div>
+
+<h2>🔄 慢性疾病／體液重分配</h2>
+<div class="option-group">
+  <label><input type="checkbox" data-group="chronic"> 白天腳踝容易水腫</label>
+  <label><input type="checkbox" data-group="chronic"> 早上水腫會改善</label>
+  <label><input type="checkbox" data-group="chronic"> 躺下後尿量增加</label>
+  <label><input type="checkbox" data-group="chronic"> 有心臟、腎臟或代謝疾病</label>
+  <label><input type="checkbox" data-group="chronic"> 夜尿次數逐年增加</label>
+</div>
+
+<h2>🧠 壓力／神經系統未關機</h2>
+<div class="option-group">
+  <label><input type="checkbox" data-group="stress"> 睡前腦袋停不下來</label>
+  <label><input type="checkbox" data-group="stress"> 半夜醒來開始想事情</label>
+  <label><input type="checkbox" data-group="stress"> 對身體感覺特別敏感</label>
+  <label><input type="checkbox" data-group="stress"> 白天責任重很少放鬆</label>
+  <label><input type="checkbox" data-group="stress"> 夜尿後反而更清醒</label>
+</div>
+
+<button type="button" onclick="calculate()">📊 產生分析報告</button>
+<button type="button" class="copy-btn" onclick="copyReport()">📋 複製報告</button>
+<button type="button" onclick="window.print()">🖨️ 列印報告</button>
+<button type="button" onclick="sendEmailToSelf()">📧 寄給自己</button>
+
+</form>
+
+<div id="result" class="result" style="display:none;"></div>
+
+<script>
+let reportText = "";
+
+function calculate() {
+  const groups = ["water","bladder","sleep","chronic","stress"];
+  const labels = {
+    water:"水份攝取時間錯位",
+    bladder:"膀胱過度警覺",
+    sleep:"睡眠斷裂／先醒後尿",
+    chronic:"慢性疾病／體液重分配",
+    stress:"壓力／神經系統未關機"
+  };
+  let scores = {}, total=0;
+  groups.forEach(g => {
+    scores[g] = document.querySelectorAll(`input[data-group="${g}"]:checked`).length;
+    total += scores[g];
+  });
+  let html="<h2>📈 夜尿原因可能性分析</h2>";
+  reportText = "夜尿原因方向性評估結果：\n";
+  groups.forEach(g=>{
+    const p = total===0?0:Math.round(scores[g]/total*100);
+    html+=`<p><strong>${labels[g]}</strong>：${p}%</p>`;
+    reportText+=`${labels[g]}：${p}%\n`;
+  });
+  reportText+="\n（此為方向性分析，非正式醫療診斷）";
+  document.getElementById("result").innerHTML = html;
+  document.getElementById("result").style.display="block";
+}
+
+function copyReport() {
+  if(!reportText){ alert("請先產生分析報告"); return; }
+  navigator.clipboard.writeText(reportText)
+    .then(()=>alert("分析報告已複製，可直接貼入病歷或紀錄"));
+}
+
+function sendEmailToSelf() {
+  if(!reportText){ alert("請先產生分析報告"); return; }
+  const recipient = prompt("請輸入你的 Email"); 
+  if(!recipient) return;
+
+  fetch("WEB_APP_URL", { // ← 替換成你的 Apps Script Web App URL
+    method:"POST",
+    body: JSON.stringify({to:recipient, report:reportText}),
+    headers: {"Content-Type":"application/json"}
+  })
+  .then(res=>res.text())
+  .then(r=>alert("分析報告已寄出！"))
+  .catch(e=>alert("寄信失敗，請檢查網路或 Apps Script 設定"));
+}
+</script>
+</body>
+</html>
