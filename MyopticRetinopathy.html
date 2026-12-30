@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>視力 2.0 不等於眼睛零風險：雷射術後的視網膜守護指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts (Traditional Chinese primary + Vitals Latin pairing) */
+      --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans TC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', 'Noto Sans TC', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Shared semantic & focus tokens */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.15rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+      background-color: var(--background);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: 0;
+      margin: 0 0 var(--space-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+
+    .lede {
+      font-size: 1.125rem;
+      line-height: 1.68;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+      max-width: 34ch;
+    }
+
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .prose strong {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    /* Hero section */
+    .hero {
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Vitals Status Accent Bar Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+
+    .status-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .card-figure {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+    }
+
+    .card-caption {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Vitals Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background: color-mix(in srgb, var(--warning) 14%, var(--background));
+      color: var(--on-surface);
+    }
+    .chip[data-status="alert"] {
+      background: color-mix(in srgb, var(--error) 10%, var(--background));
+      color: var(--error);
+    }
+
+    /* Story section with soft wash band */
+    .wash-band {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .story-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .dialogue-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--card-lift);
+    }
+
+    .dialogue-line {
+      padding-left: var(--space-md);
+      border-left: 3px solid var(--outline-variant);
+    }
+    .dialogue-line.doctor {
+      border-left-color: var(--primary);
+    }
+    .dialogue-speaker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .dialogue-line.doctor .dialogue-speaker {
+      color: var(--on-primary-container);
+    }
+    .dialogue-text {
+      margin: 0;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .callout {
+      background-color: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .callout-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--on-primary-container);
+    }
+    .callout p {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Interactive Eye & Camera Anatomy Panel */
+    .lab-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .segmented-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn-option {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out),
+                  box-shadow var(--dur-micro) var(--ease-in-out);
+    }
+    .btn-option:hover {
+      background-color: var(--surface-container-low);
+    }
+    .btn-option[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background-color: var(--background);
+      color: var(--primary);
+      font-size: 0.925rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-low);
+    }
+    .btn-secondary[aria-pressed="true"] {
+      background-color: var(--surface-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .svg-stage {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 310px;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 300px;
+    }
+
+    .svg-transition {
+      transition: transform var(--dur-long) var(--ease-out),
+                  opacity var(--dur-short) var(--ease-in-out);
+    }
+
+    .readout-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .metric-row {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .metric-row[data-status="ok"] { border-left-color: var(--tertiary); }
+    .metric-row[data-status="warn"] { border-left-color: var(--warning); }
+    .metric-row[data-status="alert"] { border-left-color: var(--error); }
+
+    .metric-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .metric-name {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .metric-val {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Symptom Vision Simulator */
+    .symptom-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .vision-viewport {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .vision-viewport-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border-bottom: 1px solid var(--outline-variant);
+      gap: var(--space-sm);
+    }
+
+    .vision-svg-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vision-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes floaterDrift {
+      0% { transform: translate(0px, 0px); }
+      50% { transform: translate(9px, 5px); }
+      100% { transform: translate(0px, 0px); }
+    }
+
+    @keyframes flashPulse {
+      0% { opacity: 0; }
+      18% { opacity: 0.92; }
+      35% { opacity: 0.1; }
+      55% { opacity: 0.85; }
+      100% { opacity: 0; }
+    }
+
+    .floater-group.active {
+      animation: floaterDrift 4.8s var(--ease-in-out) infinite;
+    }
+
+    .flash-arc.triggered {
+      animation: flashPulse 1.3s var(--ease-out) forwards;
+    }
+
+    /* 3 Action Steps */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .step-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .step-item[data-status="warn"] { border-left-color: var(--warning); }
+    .step-item[data-status="alert"] { border-left-color: var(--error); }
+
+    .step-num {
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 1.15rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-primary-container);
+      background-color: var(--primary-container);
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-item[data-status="warn"] .step-num {
+      background-color: color-mix(in srgb, var(--warning) 14%, var(--background));
+      color: var(--on-surface);
+    }
+    .step-item[data-status="alert"] .step-num {
+      background-color: color-mix(in srgb, var(--error) 12%, var(--background));
+      color: var(--error);
+    }
+
+    /* Interactive Care Checklist & Target Range Band */
+    .care-panel {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .care-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .progress-meter-wrap {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .progress-svg {
+      width: 100%;
+      height: 52px;
+      display: block;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .check-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  box-shadow var(--dur-micro) var(--ease-in-out);
+    }
+    .check-card:hover {
+      background-color: var(--surface-container-low);
+    }
+    .check-card.checked {
+      border-left: var(--status-bar-width) solid var(--tertiary);
+    }
+
+    .check-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--tertiary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .check-desc {
+      font-size: 0.925rem;
+      color: var(--on-surface-variant);
+      display: block;
+      line-height: 1.5;
+    }
+
+    .personal-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .field-input, .field-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      width: 100%;
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+    .field-input:focus, .field-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+
+    .care-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .save-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.925rem;
+    }
+
+    .hashtag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .story-layout,
+      .lab-grid,
+      .symptom-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .wash-band,
+      .care-panel,
+      .lab-panel {
+        padding: var(--space-md);
+      }
+      .step-item {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- Opening Hero -->
+      <header class="hero">
+        <div>
+          <p class="kicker">
+            <i data-lucide="eye" width="16" height="16" aria-hidden="true"></i>
+            眼科衛教與雷射術後追蹤指南
+          </p>
+          <h1 class="title">視力 2.0 不等於眼睛零風險：雷射術後，視網膜仍可能悄悄拉警報</h1>
+          <p class="lede">
+            完成 LASIK、SMILE 或 PRK 近視雷射手術後，摘下眼鏡看世界確實輕鬆自在。但雷射改造的是眼球最前方的「角膜鏡頭」，並未改變後方被拉長的眼軸與偏薄的視網膜「底片」——術後的定期眼底檢查，依然不可或缺。
+          </p>
+        </div>
+
+        <div class="card-grid" aria-label="核心衛教重點摘要">
+          <article class="status-card" data-status="info">
+            <div class="status-card-top">
+              <span class="card-label">手術改變的部位</span>
+              <span class="chip" data-status="info">光學聚焦修正</span>
+            </div>
+            <p class="card-figure">角膜＝相機鏡頭</p>
+            <p class="card-caption">雷射重新打磨角膜弧度，讓光線準確聚焦在視網膜上，消除或減少近視度數。</p>
+          </article>
+
+          <article class="status-card" data-status="alert">
+            <div class="status-card-top">
+              <span class="card-label">未改變的構造</span>
+              <span class="chip" data-status="alert">風險不會消失</span>
+            </div>
+            <p class="card-figure">視網膜＝相機底片</p>
+            <p class="card-caption">近視拉長的眼軸與被撐薄的視網膜維持原狀，裂孔、剝離與退化風險仍在。</p>
+          </article>
+
+          <article class="status-card" data-status="ok">
+            <div class="status-card-top">
+              <span class="card-label">長期護眼原則</span>
+              <span class="chip">年度保養基準</span>
+            </div>
+            <p class="card-figure">定期散瞳眼底檢查</p>
+            <p class="card-caption">把每年的眼底檢查當成例行保養，才能比症狀更早發現周邊視網膜變化。</p>
+          </article>
+        </div>
+      </header>
+
+      <!-- Section 1: Story Hook -->
+      <section class="wash-band reveal" aria-labelledby="story-title">
+        <div class="story-layout">
+          <div>
+            <p class="kicker">臨床常見迷思</p>
+            <h2 id="story-title" class="section-heading">阿丹以為「近視治好了」，健檢卻發現近視性視網膜變化</h2>
+            <p class="prose">
+              阿丹幾年前做完近視雷射手術，從此告別厚重眼鏡，每天照鏡子都覺得視野清爽又自在。他一直以為：「度數都歸零了，眼睛應該也升級成全新機型了吧！」
+            </p>
+            <p class="prose">
+              直到今年健康檢查，眼科醫師替他做完眼底檢查後，提醒他視網膜出現了與近視相關的周邊變化。阿丹這才恍然大悟：<strong>「看得清楚」只代表前方的光學聚焦正常，並不代表眼底的視網膜組織已經復原。</strong>
+            </p>
+          </div>
+
+          <div class="dialogue-box" aria-label="診間對話實景">
+            <div class="dialogue-line">
+              <span class="dialogue-speaker">阿丹（術後數年）</span>
+              <p class="dialogue-text">「蛤？我不是已經做完近視雷射、視力恢復 2.0 好了嗎？」</p>
+            </div>
+            <div class="dialogue-line doctor">
+              <span class="dialogue-speaker">眼科醫師</span>
+              <p class="dialogue-text">「你的視力表現很好，但視網膜仍有一些近視相關的結構變化，往後還是要定期散瞳追蹤。」</p>
+            </div>
+            <div class="callout">
+              <i data-lucide="info" width="20" height="20" class="callout-icon" aria-hidden="true"></i>
+              <p><strong>關鍵觀念：</strong>近視雷射手術處理的是「屈光度數」，不是「眼球結構」。高度近視者術後的眼底照護標準，應與高度近視時期相同。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Interactive Eye Anatomy & Camera Metaphor -->
+      <section class="reveal" aria-labelledby="anatomy-title">
+        <p class="kicker">結構與光學原理解析</p>
+        <h2 id="anatomy-title" class="section-heading">雷射只改「鏡頭」，沒換「底片」：三種眼球狀態互動對照</h2>
+        <p class="section-intro">
+          近視者的眼球前後徑（眼軸）通常較長，視網膜就像被撐得較薄的氣球，部分區域容易變薄、退化甚至出現裂孔。切換下方三種眼球狀態，觀察「角膜聚焦」與「眼軸／視網膜張力」為何是兩件獨立的事。
+        </p>
+
+        <div class="lab-panel" id="eye-model-section">
+          <div class="control-bar">
+            <div class="segmented-group" role="group" aria-label="選擇眼球狀態">
+              <button type="button" class="btn-option" id="btn-mode-myopia" aria-pressed="false" onclick="setEyeMode('myopia')">
+                未手術高度近視眼
+              </button>
+              <button type="button" class="btn-option" id="btn-mode-lasik" aria-pressed="true" onclick="setEyeMode('lasik')">
+                雷射術後（阿丹的狀態）
+              </button>
+              <button type="button" class="btn-option" id="btn-mode-normal" aria-pressed="false" onclick="setEyeMode('normal')">
+                天生正視眼（對照組）
+              </button>
+            </div>
+            <button type="button" class="btn-secondary" id="btn-camera-toggle" aria-pressed="true" onclick="toggleCameraLabels()">
+              <i data-lucide="camera" width="18" height="18" aria-hidden="true"></i>
+              相機比喻標註：開啟
+            </button>
+          </div>
+
+          <div class="lab-grid">
+            <div class="svg-stage">
+              <svg id="eye-svg" viewBox="0 0 540 290" role="img" aria-labelledby="eye-svg-title">
+                <title id="eye-svg-title">眼球橫切面光學與眼軸示意圖</title>
+
+                <!-- Optical axis reference line -->
+                <line x1="20" y1="145" x2="500" y2="145" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="5 5" />
+
+                <!-- Axial length measurement bracket -->
+                <g id="axial-bracket">
+                  <line id="axial-line" x1="128" y1="262" x2="452" y2="262" stroke="var(--outline)" stroke-width="1.5" />
+                  <line x1="128" y1="255" x2="128" y2="269" stroke="var(--outline)" stroke-width="1.5" />
+                  <line id="axial-end-tick" x1="452" y1="255" x2="452" y2="269" stroke="var(--outline)" stroke-width="1.5" />
+                  <text id="axial-text" x="290" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface-variant)">
+                    眼軸長度：較長（近視結構未縮短）
+                  </text>
+                </g>
+
+                <!-- Eyeball outer sclera -->
+                <path id="sclera-shape"
+                  d="M 155,58 C 210,36 452,44 452,145 C 452,246 210,254 155,232 C 135,205 128,178 128,145 C 128,112 135,85 155,58 Z"
+                  fill="var(--background)" stroke="var(--on-surface)" stroke-width="2.5" />
+
+                <!-- Retina inner lining (posterior film) -->
+                <path id="retina-arc"
+                  d="M 275,54 C 375,58 443,82 443,145 C 443,208 375,232 275,236"
+                  fill="none" stroke="var(--error)" stroke-width="5" stroke-linecap="round" />
+
+                <!-- Peripheral retina tension / thinning indicators -->
+                <g id="tension-marks">
+                  <circle cx="424" cy="96" r="10" fill="var(--error)" fill-opacity="0.14" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <circle cx="424" cy="194" r="10" fill="var(--error)" fill-opacity="0.14" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="3 3" />
+                </g>
+
+                <!-- Cornea (Front Lens) -->
+                <path id="cornea-arc"
+                  d="M 155,58 Q 116,145 155,232"
+                  fill="var(--primary-container)" fill-opacity="0.55" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" />
+
+                <!-- Pre-op cornea ghost outline shown only in LASIK mode -->
+                <path id="cornea-ghost"
+                  d="M 155,58 Q 102,145 155,232"
+                  fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 4" />
+
+                <!-- Crystalline Lens -->
+                <ellipse cx="195" cy="145" rx="14" ry="42" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2" />
+
+                <!-- Light rays -->
+                <g id="light-rays" fill="none" stroke="var(--data-1)" stroke-width="2.25" stroke-linecap="round">
+                  <polyline id="ray-top" points="28,105 142,105 195,113 441,145" />
+                  <polyline id="ray-bottom" points="28,185 142,185 195,177 441,145" />
+                </g>
+
+                <!-- Focal Point Marker -->
+                <circle id="focal-dot" cx="441" cy="145" r="6" fill="var(--tertiary)" stroke="var(--background)" stroke-width="2" />
+
+                <!-- Direct Anatomical & Camera Labels -->
+                <g font-size="13" font-weight="700">
+                  <text id="label-cornea" x="78" y="66" text-anchor="middle" fill="var(--on-primary-container)">角膜（鏡頭）</text>
+                  <text id="label-cornea-sub" x="78" y="83" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--on-surface-variant)">雷射打磨處</text>
+                  <line x1="104" y1="86" x2="132" y2="104" stroke="var(--primary)" stroke-width="1.5" />
+
+                  <text id="label-focus" x="392" y="128" text-anchor="end" fill="var(--tertiary)">光線聚焦於底片</text>
+
+                  <text id="label-retina" x="454" y="42" text-anchor="end" fill="var(--error)">視網膜（底片）</text>
+                  <text id="label-retina-sub" x="454" y="58" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--on-surface-variant)">撐薄、退化風險區</text>
+                </g>
+              </svg>
+              <p class="card-caption" id="svg-summary-caption" style="margin-top: var(--space-sm);">
+                雷射將角膜「鏡頭」磨平後，光線準確落在視網膜上使視力清晰；但後方拉長的眼軸與偏薄的視網膜並未改變。
+              </p>
+            </div>
+
+            <div class="readout-stack" aria-live="polite">
+              <div class="metric-row" id="metric-clarity" data-status="ok">
+                <div class="metric-row-head">
+                  <span class="metric-name">裸視清晰度（視覺感受）</span>
+                  <span class="metric-val" id="val-clarity">清晰（可達 1.0–2.0）</span>
+                </div>
+                <p class="metric-note" id="note-clarity">角膜重新聚焦後，不戴眼鏡即可看清遠方。</p>
+              </div>
+
+              <div class="metric-row" id="metric-cornea" data-status="info">
+                <div class="metric-row-head">
+                  <span class="metric-name">角膜狀態（相機鏡頭）</span>
+                  <span class="metric-val" id="val-cornea">已雷射重塑</span>
+                </div>
+                <p class="metric-note" id="note-cornea">手術改變角膜曲率，抵銷近視屈光度數。</p>
+              </div>
+
+              <div class="metric-row" id="metric-axial" data-status="alert">
+                <div class="metric-row-head">
+                  <span class="metric-name">眼軸長度（眼球前後徑）</span>
+                  <span class="metric-val" id="val-axial">仍維持拉長狀態</span>
+                </div>
+                <p class="metric-note" id="note-axial">近視雷射無法讓已經拉長的眼球縮回原本大小。</p>
+              </div>
+
+              <div class="metric-row" id="metric-retina" data-status="alert">
+                <div class="metric-row-head">
+                  <span class="metric-name">視網膜風險（相機底片）</span>
+                  <span class="metric-val" id="val-retina">偏薄・需定期追蹤</span>
+                </div>
+                <p class="metric-note" id="note-retina">周邊視網膜變薄、裂孔與剝離風險依然存在。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Three Retinal Risks That Remain -->
+      <section class="reveal" aria-labelledby="risks-title">
+        <p class="kicker">為何不能只看視力表</p>
+        <h2 id="risks-title" class="section-heading">度數歸零後，眼軸變長帶來的三項視網膜風險依然存在</h2>
+        <p class="section-intro">
+          台灣醫院衛教資訊與美國眼科學會均指出：近視雷射手術能減少或消除度數，但對視網膜退化等眼底問題沒有改善作用。以下三類與高度近視及眼軸拉長有關的病變，不會因為手術完成而自動消失。
+        </p>
+
+        <div class="card-grid">
+          <article class="status-card" data-status="warn">
+            <div class="status-card-top">
+              <span class="card-label">周邊結構變化</span>
+              <span class="chip" data-status="warn">早發現可處置</span>
+            </div>
+            <h3 class="subhead">周邊視網膜變性與裂孔</h3>
+            <p class="card-caption">
+              眼軸被拉長時，周邊視網膜容易出現格子狀變性或局部變薄；若玻璃體發生牽拉，便可能撕扯出微小的視網膜裂孔。
+            </p>
+          </article>
+
+          <article class="status-card" data-status="alert">
+            <div class="status-card-top">
+              <span class="card-label">眼科急症風險</span>
+              <span class="chip" data-status="alert">延誤恐傷視力</span>
+            </div>
+            <h3 class="subhead">視網膜剝離</h3>
+            <p class="card-caption">
+              當液化的玻璃體從視網膜裂孔滲入視網膜下方，會使感光層與下層組織分離。一旦出現視野黑幕或視力急降，必須立即急診處理。
+            </p>
+          </article>
+
+          <article class="status-card" data-status="info">
+            <div class="status-card-top">
+              <span class="card-label">中央視覺區域</span>
+              <span class="chip" data-status="info">需長期追蹤</span>
+            </div>
+            <h3 class="subhead">近視性黃斑部病變</h3>
+            <p class="card-caption">
+              長期高度近視與眼球後極部拉伸，可能影響負責精細視覺的黃斑部健康，需要透過眼科定期檢查來評估變化趨勢。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 4: Interactive Symptom Vision Lab & 3 Essential Actions -->
+      <section class="reveal" aria-labelledby="actions-title">
+        <p class="kicker">症狀辨識與行動分級</p>
+        <h2 id="actions-title" class="section-heading">術後必做 3 件事：先認清「飛蚊、閃光、黑幕」的緊急程度</h2>
+        <p class="section-intro">
+          除了平時定期散瞳檢查，學會辨識眼睛發出的異常訊號更是關鍵。點選下方四種視野狀態，實際預覽可能出現的視覺變化，以及對應的就醫急迫性。
+        </p>
+
+        <div class="lab-panel" style="margin-bottom: var(--space-lg);">
+          <div class="control-bar">
+            <div class="segmented-group" role="group" aria-label="模擬視野症狀">
+              <button type="button" class="btn-option" id="sym-btn-clear" aria-pressed="true" onclick="setSymptomMode('clear')">
+                正常穩定視野
+              </button>
+              <button type="button" class="btn-option" id="sym-btn-floaters" aria-pressed="false" onclick="setSymptomMode('floaters')">
+                飛蚊突然變多
+              </button>
+              <button type="button" class="btn-option" id="sym-btn-flashes" aria-pressed="false" onclick="setSymptomMode('flashes')">
+                反覆出現閃光
+              </button>
+              <button type="button" class="btn-option" id="sym-btn-curtain" aria-pressed="false" onclick="setSymptomMode('curtain')">
+                視野出現黑幕／窗帘
+              </button>
+            </div>
+            <button type="button" class="btn-secondary" id="btn-replay-flash" onclick="replayFlash()" style="display: none;">
+              <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+              重播閃光示意
+            </button>
+          </div>
+
+          <div class="symptom-grid">
+            <div class="vision-viewport">
+              <div class="vision-viewport-bar">
+                <span class="card-label" id="vision-bar-label">模擬視野畫面：穩定清晰</span>
+                <span class="chip" id="vision-bar-chip">無異常警訊</span>
+              </div>
+              <div class="vision-svg-wrap">
+                <svg id="vision-svg" viewBox="0 0 460 270" role="img" aria-labelledby="vision-svg-title">
+                  <title id="vision-svg-title">術後視野警訊症狀模擬圖</title>
+
+                  <!-- Calm everyday outdoor scene (horizon, path, reading sign) -->
+                  <rect x="0" y="0" width="460" height="270" fill="var(--surface-container-low)" />
+                  <rect x="0" y="0" width="460" height="165" fill="var(--surface-container)" />
+                  <path d="M 0,165 Q 110,122 230,152 T 460,145 L 460,270 L 0,270 Z" fill="var(--surface-container-high)" />
+                  <path d="M 190,270 L 222,165 L 244,165 L 295,270 Z" fill="var(--background)" fill-opacity="0.75" />
+
+                  <!-- Distant buildings / clarity reference -->
+                  <rect x="65" y="108" width="44" height="57" rx="3" fill="var(--outline-variant)" />
+                  <rect x="118" y="92" width="52" height="73" rx="3" fill="var(--data-context)" />
+                  <rect x="295" y="102" width="48" height="63" rx="3" fill="var(--outline-variant)" />
+                  <rect x="352" y="118" width="38" height="47" rx="3" fill="var(--data-context)" />
+
+                  <!-- Reference sign with crisp text -->
+                  <rect x="186" y="116" width="88" height="32" rx="4" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+                  <text x="230" y="137" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">視力清晰 2.0</text>
+
+                  <!-- Layer 1: Sudden burst of floaters (hidden by default) -->
+                  <g id="layer-floaters" class="floater-group" style="display: none;">
+                    <circle cx="135" cy="96" r="5" fill="var(--on-surface)" fill-opacity="0.58" />
+                    <circle cx="152" cy="112" r="3.5" fill="var(--on-surface)" fill-opacity="0.52" />
+                    <circle cx="144" cy="134" r="6" fill="var(--on-surface)" fill-opacity="0.45" />
+                    <circle cx="290" cy="82" r="4" fill="var(--on-surface)" fill-opacity="0.56" />
+                    <circle cx="312" cy="108" r="5.5" fill="var(--on-surface)" fill-opacity="0.5" />
+                    <circle cx="268" cy="154" r="3" fill="var(--on-surface)" fill-opacity="0.52" />
+                    <path d="M 178,76 Q 196,95 184,118 T 202,148" fill="none" stroke="var(--on-surface)" stroke-opacity="0.5" stroke-width="2.5" stroke-linecap="round" />
+                    <path d="M 275,112 Q 294,126 286,146" fill="none" stroke="var(--on-surface)" stroke-opacity="0.48" stroke-width="2" stroke-linecap="round" />
+                    <circle cx="215" cy="176" r="4.5" fill="var(--on-surface)" fill-opacity="0.46" />
+                    <circle cx="338" cy="142" r="4" fill="var(--on-surface)" fill-opacity="0.5" />
+                  </g>
+
+                  <!-- Layer 2: Peripheral lightning-like flashes -->
+                  <g id="layer-flashes" style="display: none;">
+                    <path id="flash-arc-path" class="flash-arc"
+                      d="M 416,32 Q 442,95 426,158 Q 416,195 398,225"
+                      fill="none" stroke="var(--background)" stroke-width="9" stroke-linecap="round" />
+                    <path id="flash-bolt-path" class="flash-arc"
+                      d="M 408,58 L 430,86 L 410,112 L 432,144"
+                      fill="none" stroke="var(--warning)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+
+                  <!-- Layer 3: Expanding dark curtain / shadow -->
+                  <g id="layer-curtain" style="display: none;">
+                    <path d="M 0,0 L 210,0 C 235,65 192,135 224,205 C 235,235 245,255 258,270 L 0,270 Z"
+                      fill="var(--on-surface)" fill-opacity="0.88" />
+                    <path d="M 210,0 C 235,65 192,135 224,205 C 235,235 245,255 258,270"
+                      fill="none" stroke="var(--on-surface)" stroke-opacity="0.4" stroke-width="14" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="status-card" id="symptom-triage-card" data-status="ok" aria-live="polite">
+              <div class="status-card-top">
+                <span class="card-label" id="sym-card-kicker">日常穩定狀態</span>
+                <span class="chip" id="sym-card-chip">維持每年定期檢查</span>
+              </div>
+              <h3 class="subhead" id="sym-card-title">視野清晰、無新增異狀</h3>
+              <p class="prose" id="sym-card-desc" style="margin-bottom: var(--space-sm);">
+                即使目前視力清楚、完全沒有不適，高度近視或曾接受雷射手術者仍可能有無症狀的周邊視網膜變化。
+              </p>
+              <div class="callout" id="sym-card-action">
+                <i data-lucide="calendar-check" width="18" height="18" class="callout-icon" aria-hidden="true"></i>
+                <p id="sym-action-text"><strong>建議行動：</strong>每年安排一次散瞳眼底檢查；若術前已有視網膜變性或裂孔，依醫師指示縮短追蹤間隔。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Structured 3 Essential Actions -->
+        <div class="steps-list" aria-label="術後必做三件事詳細清單">
+          <article class="step-item" data-status="ok">
+            <div class="step-num">01</div>
+            <div>
+              <div class="status-card-top" style="margin-bottom: var(--space-xs);">
+                <h3 class="subhead" style="margin: 0;">定期散瞳眼底檢查</h3>
+                <span class="chip">例行保養</span>
+              </div>
+              <p class="prose" style="margin: 0;">
+                尤其是高度近視、術前已有周邊視網膜變性或裂孔者，務必依眼科醫師安排定期接受「散瞳檢查」，才能完整評估周邊視網膜，不能只用視力表代替。
+              </p>
+            </div>
+          </article>
+
+          <article class="step-item" data-status="warn">
+            <div class="step-num">02</div>
+            <div>
+              <div class="status-card-top" style="margin-bottom: var(--space-xs);">
+                <h3 class="subhead" style="margin: 0;">警覺「飛蚊突然變多」與「閃光」</h3>
+                <span class="chip" data-status="warn">盡快門診散瞳</span>
+              </div>
+              <p class="prose" style="margin: 0;">
+                新出現、突然大量增加的飛蚊，或反覆出現如閃電般的閃光（閃光幻視），可能是視網膜受到牽拉或產生裂孔的警訊，應盡快就醫進行散瞳檢查。
+              </p>
+            </div>
+          </article>
+
+          <article class="step-item" data-status="alert">
+            <div class="step-num">03</div>
+            <div>
+              <div class="status-card-top" style="margin-bottom: var(--space-xs);">
+                <h3 class="subhead" style="margin: 0;">看到「黑幕／窗帘」立刻急診</h3>
+                <span class="chip" data-status="alert">眼科急症</span>
+              </div>
+              <p class="prose" style="margin: 0;">
+                若視野某處出現逐漸擴大的陰影、黑幕或窗帘遮擋感，或伴隨視力突然下降，可能是視網膜剝離，屬於需要盡快處理的眼科急症，切勿拖延等待。
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 5: Interactive Post-Op Care Checklist (with State Persistence) -->
+      <section class="care-panel reveal" aria-labelledby="checklist-title">
+        <div class="care-header">
+          <div>
+            <p class="kicker">個人術後保養檢核</p>
+            <h2 id="checklist-title" class="section-heading" style="margin-bottom: 0;">把視網膜追蹤變成習慣，建立你的護眼檢核表</h2>
+          </div>
+          <span class="chip" id="care-progress-chip" data-status="info">已完成 0 / 4 項</span>
+        </div>
+
+        <p class="prose" style="margin: 0;">
+          勾選你目前已掌握的術後照護項目並記錄下一次散瞳檢查時間。在下方進度條中，淺綠色區間代表已建立完整的術後防護網（檢核記錄會自動保存）。
+        </p>
+
+        <!-- Vitals Treatment 5: Target Reference-Range Band Progress Meter -->
+        <div class="progress-meter-wrap">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+            <span class="card-label">術後視網膜防護準備度</span>
+            <span class="card-label" id="range-status-text">目標區間：完成全部 4 項基礎防護</span>
+          </div>
+          <svg class="progress-svg" viewBox="0 0 600 48" role="img" aria-label="護眼準備度進度與目標區間帶">
+            <!-- Target reference-range band (75% - 100%) -->
+            <rect x="450" y="6" width="144" height="36" rx="6" fill="var(--tertiary)" fill-opacity="0.14" />
+            <text x="522" y="18" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--secondary)">完整防護區間</text>
+
+            <!-- Base track -->
+            <rect x="6" y="24" width="588" height="10" rx="5" fill="var(--outline-variant)" />
+            <!-- Active progress fill -->
+            <rect id="care-progress-fill" x="6" y="24" width="0" height="10" rx="5" fill="var(--primary)" />
+            <!-- Target threshold dashed line -->
+            <line x1="450" y1="6" x2="450" y2="42" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="3 3" />
+          </svg>
+        </div>
+
+        <div class="checklist-grid" role="group" aria-label="術後護眼檢核項目">
+          <label class="check-card" id="card-chk-1">
+            <input type="checkbox" id="chk-1" onchange="toggleChecklistItem(1, this.checked)">
+            <span>
+              <span class="check-title">1. 釐清術前近視度數基準</span>
+              <span class="check-desc">清楚自己雷射前的原始度數，明白是否屬於高度近視族群。</span>
+            </span>
+          </label>
+
+          <label class="check-card" id="card-chk-2">
+            <input type="checkbox" id="chk-2" onchange="toggleChecklistItem(2, this.checked)">
+            <span>
+              <span class="check-title">2. 完成年度散瞳眼底檢查</span>
+              <span class="check-desc">確認近一年內曾接受散瞳眼底檢查，而不只是量測視力表。</span>
+            </span>
+          </label>
+
+          <label class="check-card" id="card-chk-3">
+            <input type="checkbox" id="chk-3" onchange="toggleChecklistItem(3, this.checked)">
+            <span>
+              <span class="check-title">3. 熟記三大急性警訊症狀</span>
+              <span class="check-desc">知道「新大量飛蚊、閃電閃光、擴大黑幕」各自對應的就醫時機。</span>
+            </span>
+          </label>
+
+          <label class="check-card" id="card-chk-4">
+            <input type="checkbox" id="chk-4" onchange="toggleChecklistItem(4, this.checked)">
+            <span>
+              <span class="check-title">4. 記下可就近就醫的眼科資訊</span>
+              <span class="check-desc">事先確認住家附近提供散瞳追蹤與眼科急診服務的醫療院所。</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="personal-fields">
+          <div class="field-group">
+            <label class="field-label" for="input-myopia-group">術前眼睛狀況分類</label>
+            <select id="input-myopia-group" class="field-select" onchange="updatePersonalNote()">
+              <option value="">請選擇術前背景</option>
+              <option value="mild">中低度近視術後</option>
+              <option value="high">高度近視術後（建議密切追蹤）</option>
+              <option value="lesion">術前曾有周邊視網膜變性或裂孔</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-exam-date">下次預計／上次散瞳檢查備忘</label>
+            <input type="text" id="input-exam-date" class="field-input" placeholder="例如：2027 年 3 月眼科散瞳追蹤" oninput="updatePersonalNote()">
+          </div>
+        </div>
+
+        <div class="care-footer">
+          <span class="save-status" id="save-status-text">
+            <i data-lucide="check-circle-2" width="16" height="16" aria-hidden="true"></i>
+            檢核狀態已就緒
+          </span>
+          <button type="button" class="btn-secondary" id="btn-reset-care" onclick="handleResetClick(this)">
+            重設檢核表
+          </button>
+        </div>
+      </section>
+
+      <!-- Closing Callout & Plain-Text Sources -->
+      <footer class="doc-footer">
+        <div class="callout">
+          <i data-lucide="shield-alert" width="20" height="20" class="callout-icon" aria-hidden="true"></i>
+          <p>
+            <strong>重要提醒：</strong>雷射手術後看得清楚是很棒的事，但「看得清楚」不等於「眼底永遠安全」。眼睛若有新飛蚊、閃光或黑影，請不要拖，盡快找眼科醫師檢查！
+          </p>
+        </div>
+
+        <div>
+          <p style="margin: 0 0 var(--space-xs);">
+            <strong>資料來源與衛教依據：</strong>馬偕紀念醫院眼科衛教資訊（近視雷射手術與視網膜追蹤）、美國眼科學會（American Academy of Ophthalmology, AAO）高度近視與視網膜剝離臨床衛教指南、EyeWiki 近視專題。
+          </p>
+          <p style="margin: 0;">
+            本互動指南僅供衛教知識理解與自我檢核參考，無法取代眼科專科醫師的散瞳眼底檢查與醫療診斷。
+          </p>
+        </div>
+
+        <div class="hashtag-row" aria-label="相關衛教主題標籤">
+          <span class="chip" data-status="info">近視雷射手術（LASIK / SMILE / PRK）</span>
+          <span class="chip" data-status="info">近視性視網膜病變</span>
+          <span class="chip" data-status="info">視網膜裂孔與剝離</span>
+          <span class="chip" data-status="info">散瞳眼底檢查</span>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const eyeModes = {
+      myopia: {
+        corneaPath: `M 155,58 Q 102,145 155,232`,
+        showGhost: false,
+        scleraPath: `M 155,58 C 210,36 452,44 452,145 C 452,246 210,254 155,232 C 135,205 128,178 128,145 C 128,112 135,85 155,58 Z`,
+        retinaPath: `M 275,54 C 375,58 443,82 443,145 C 443,208 375,232 275,236`,
+        retinaStroke: `var(--error)`,
+        showTension: true,
+        axialLineX2: 452,
+        axialLabelX: 290,
+        axialText: `眼軸長度：較長（視網膜受牽拉偏薄）`,
+        rayTop: `28,105 130,105 195,115 390,145 441,152`,
+        rayBottom: `28,185 130,185 195,175 390,145 441,138`,
+        focalX: 390,
+        focalColor: `var(--warning)`,
+        focusLabel: `焦點落在視網膜前（模糊）`,
+        focusLabelColor: `var(--warning)`,
+        caption: `未手術的高度近視眼：眼軸拉長加上角膜與水晶體屈光過強，使光線聚焦在視網膜前方（視力模糊），同時視網膜本身也被撐薄。`,
+        clarity: { status: `warn`, val: `模糊（未矯正）`, note: `需要配戴眼鏡或隱形眼鏡才能將焦點退回視網膜。` },
+        cornea: { status: `info`, val: `未經手術重塑`, note: `保留原有角膜弧度，聚焦點位於視網膜前方。` },
+        axial: { status: `alert`, val: `明顯拉長`, note: `眼球前後徑較長，使周邊視網膜承受較高張力。` },
+        retina: { status: `alert`, val: `偏薄・需定期追蹤`, note: `周邊變性、裂孔與剝離風險較一般人高。` }
+      },
+      lasik: {
+        corneaPath: `M 155,58 Q 116,145 155,232`,
+        showGhost: true,
+        scleraPath: `M 155,58 C 210,36 452,44 452,145 C 452,246 210,254 155,232 C 135,205 128,178 128,145 C 128,112 135,85 155,58 Z`,
+        retinaPath: `M 275,54 C 375,58 443,82 443,145 C 443,208 375,232 275,236`,
+        retinaStroke: `var(--error)`,
+        showTension: true,
+        axialLineX2: 452,
+        axialLabelX: 290,
+        axialText: `眼軸長度：依然較長（雷射未縮短眼球）`,
+        rayTop: `28,105 142,105 195,113 441,145`,
+        rayBottom: `28,185 142,185 195,177 441,145`,
+        focalX: 441,
+        focalColor: `var(--tertiary)`,
+        focusLabel: `光線精準聚焦於底片`,
+        focusLabelColor: `var(--tertiary)`,
+        caption: `雷射將角膜「鏡頭」磨平後（虛線為術前弧度），光線準確落在視網膜上使視力清晰；但後方拉長的眼軸與偏薄的視網膜並未改變。`,
+        clarity: { status: `ok`, val: `清晰（可達 1.0–2.0）`, note: `角膜重新聚焦後，不戴眼鏡即可看清遠方。` },
+        cornea: { status: `info`, val: `已雷射重塑`, note: `手術改變角膜曲率，成功抵銷近視屈光度數。` },
+        axial: { status: `alert`, val: `仍維持拉長狀態`, note: `近視雷射無法讓已經拉長的眼球縮回原本大小。` },
+        retina: { status: `alert`, val: `偏薄・仍需定期追蹤`, note: `周邊視網膜變薄、裂孔與剝離風險依然存在。` }
+      },
+      normal: {
+        corneaPath: `M 155,58 Q 112,145 155,232`,
+        showGhost: false,
+        scleraPath: `M 155,58 C 205,40 385,52 385,145 C 385,238 205,250 155,232 C 135,205 128,178 128,145 C 128,112 135,85 155,58 Z`,
+        retinaPath: `M 255,60 C 330,66 376,90 376,145 C 376,200 330,224 255,230`,
+        retinaStroke: `var(--tertiary)`,
+        showTension: false,
+        axialLineX2: 385,
+        axialLabelX: 256,
+        axialText: `眼軸長度：標準比例（無過度拉伸）`,
+        rayTop: `28,105 140,105 195,113 374,145`,
+        rayBottom: `28,185 140,185 195,177 374,145`,
+        focalX: 374,
+        focalColor: `var(--tertiary)`,
+        focusLabel: `光線自然聚焦於底片`,
+        focusLabelColor: `var(--tertiary)`,
+        caption: `天生正視眼：眼軸未曾被近視拉長，角膜自然將光線聚焦在視網膜上，視網膜本身也沒有因眼軸拉長產生的額外撐薄壓力。`,
+        clarity: { status: `ok`, val: `自然清晰`, note: `無需配鏡或手術即可準確成像。` },
+        cornea: { status: `ok`, val: `自然弧度`, note: `角膜屈光力與眼球前後徑互相配合。` },
+        axial: { status: `ok`, val: `標準長度`, note: `眼球未經過度前後伸長。` },
+        retina: { status: `ok`, val: `張力正常・基準風險`, note: `沒有高度近視造成的周邊牽拉與變薄。` }
+      }
+    };
+
+    const symptomModes = {
+      clear: {
+        barLabel: `模擬視野畫面：穩定清晰`,
+        barChip: `無異常警訊`,
+        barChipStatus: `ok`,
+        cardStatus: `ok`,
+        kicker: `日常穩定狀態`,
+        chip: `維持每年定期檢查`,
+        title: `視野清晰、無新增異狀`,
+        desc: `即使目前視力清楚、完全沒有不適，高度近視或曾接受雷射手術者仍可能有無症狀的周邊視網膜變化，不能只靠感覺判斷安全。`,
+        action: `建議行動：每年安排一次散瞳眼底檢查；若術前已有視網膜變性或裂孔，依醫師指示定期追蹤。`
+      },
+      floaters: {
+        barLabel: `模擬視野畫面：新出現大量點狀／絲狀陰影`,
+        barChip: `黃色警戒・需檢查`,
+        barChipStatus: `warn`,
+        cardStatus: `warn`,
+        kicker: `早期牽拉或裂孔警訊`,
+        chip: `盡快門診散瞳`,
+        title: `飛蚊突然變多或出現大片新黑點`,
+        desc: `原本偶爾一兩點飛蚊未必代表急症，但若是「新出現」或「突然增加」的大量飛蚊，可能代表玻璃體正在拉扯視網膜，甚至已出現微小的視網膜裂孔。`,
+        action: `建議行動：請勿觀察等待太久，應盡快預約眼科門診接受散瞳眼底檢查，確認是否有視網膜裂孔。`
+      },
+      flashes: {
+        barLabel: `模擬視野畫面：周邊出現短暫閃電般光弧`,
+        barChip: `警訊・盡快就醫`,
+        barChipStatus: `warn`,
+        cardStatus: `warn`,
+        kicker: `閃光幻視（機械性牽拉訊號）`,
+        chip: `盡快散瞳評估`,
+        title: `反覆出現如閃電般的閃光`,
+        desc: `在暗處或轉動眼球時，周邊視野反覆看到閃電般的光弧，通常是玻璃體牽拉視網膜造成的刺激訊號，是視網膜裂孔的重要前兆之一。`,
+        action: `建議行動：盡快至眼科進行散瞳檢查，早期若發現純粹裂孔，往往能以門診雷射修補來防止演變為剝離。`
+      },
+      curtain: {
+        barLabel: `模擬視野畫面：視野一側被逐漸擴大的黑幕遮蔽`,
+        barChip: `眼科急症・立即處置`,
+        barChipStatus: `alert`,
+        cardStatus: `alert`,
+        kicker: `視網膜剝離高風險徵兆`,
+        chip: `立刻急診就醫`,
+        title: `看到逐漸擴大的「黑幕／窗帘」或視力驟降`,
+        desc: `若視野的某個方向出現固定且逐漸擴大的暗影、黑幕或窗帘遮擋感，或是中心視力突然大幅下降，高度懷疑已經發生「視網膜剝離」。`,
+        action: `建議行動：這屬於需要爭取時間的眼科急症！請立即前往具備眼科急診處理能力的醫院就醫，切勿拖延。`
+      }
+    };
+
+    let currentEyeMode = `lasik`;
+    let showCameraMetaphor = true;
+    let currentSymptom = `clear`;
+
+    let appState = {
+      checklist: { 1: false, 2: false, 3: false, 4: false },
+      myopiaGroup: ``,
+      examNote: ``
+    };
+
+    function setEyeMode(mode) {
+      if (!eyeModes[mode]) return;
+      currentEyeMode = mode;
+      const data = eyeModes[mode];
+
+      [`myopia`, `lasik`, `normal`].forEach(function (key) {
+        const btn = document.getElementById(`btn-mode-${key}`);
+        if (btn) btn.setAttribute(`aria-pressed`, key === mode ? `true` : `false`);
+      });
+
+      const corneaArc = document.getElementById(`cornea-arc`);
+      const corneaGhost = document.getElementById(`cornea-ghost`);
+      const scleraShape = document.getElementById(`sclera-shape`);
+      const retinaArc = document.getElementById(`retina-arc`);
+      const tensionMarks = document.getElementById(`tension-marks`);
+      const axialLine = document.getElementById(`axial-line`);
+      const axialTick = document.getElementById(`axial-end-tick`);
+      const axialText = document.getElementById(`axial-text`);
+      const rayTop = document.getElementById(`ray-top`);
+      const rayBottom = document.getElementById(`ray-bottom`);
+      const focalDot = document.getElementById(`focal-dot`);
+      const labelFocus = document.getElementById(`label-focus`);
+      const caption = document.getElementById(`svg-summary-caption`);
+
+      if (corneaArc) corneaArc.setAttribute(`d`, data.corneaPath);
+      if (corneaGhost) corneaGhost.style.display = data.showGhost ? `block` : `none`;
+      if (scleraShape) scleraShape.setAttribute(`d`, data.scleraPath);
+      if (retinaArc) {
+        retinaArc.setAttribute(`d`, data.retinaPath);
+        retinaArc.setAttribute(`stroke`, data.retinaStroke);
+      }
+      if (tensionMarks) tensionMarks.style.display = data.showTension ? `block` : `none`;
+      if (axialLine) axialLine.setAttribute(`x2`, String(data.axialLineX2));
+      if (axialTick) {
+        axialTick.setAttribute(`x1`, String(data.axialLineX2));
+        axialTick.setAttribute(`x2`, String(data.axialLineX2));
+      }
+      if (axialText) {
+        axialText.setAttribute(`x`, String(data.axialLabelX));
+        axialText.textContent = data.axialText;
+      }
+      if (rayTop) rayTop.setAttribute(`points`, data.rayTop);
+      if (rayBottom) rayBottom.setAttribute(`points`, data.rayBottom);
+      if (focalDot) {
+        focalDot.setAttribute(`cx`, String(data.focalX));
+        focalDot.setAttribute(`fill`, data.focalColor);
+      }
+      if (labelFocus) {
+        labelFocus.setAttribute(`x`, String(data.focalX - 18));
+        labelFocus.setAttribute(`fill`, data.focusLabelColor);
+        labelFocus.textContent = data.focusLabel;
+      }
+      if (caption) caption.textContent = data.caption;
+
+      updateMetricRow(`clarity`, data.clarity);
+      updateMetricRow(`cornea`, data.cornea);
+      updateMetricRow(`axial`, data.axial);
+      updateMetricRow(`retina`, data.retina);
+    }
+
+    function updateMetricRow(key, info) {
+      const row = document.getElementById(`metric-${key}`);
+      const valEl = document.getElementById(`val-${key}`);
+      const noteEl = document.getElementById(`note-${key}`);
+      if (row) row.setAttribute(`data-status`, info.status);
+      if (valEl) valEl.textContent = info.val;
+      if (noteEl) noteEl.textContent = info.note;
+    }
+
+    function toggleCameraLabels() {
+      showCameraMetaphor = !showCameraMetaphor;
+      const btn = document.getElementById(`btn-camera-toggle`);
+      const corneaLabel = document.getElementById(`label-cornea`);
+      const corneaSub = document.getElementById(`label-cornea-sub`);
+      const retinaLabel = document.getElementById(`label-retina`);
+      const retinaSub = document.getElementById(`label-retina-sub`);
+
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, showCameraMetaphor ? `true` : `false`);
+        btn.innerHTML = `<i data-lucide="camera" width="18" height="18" aria-hidden="true"></i> 相機比喻標註：${showCameraMetaphor ? `開啟` : `關閉`}`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+      if (corneaLabel) corneaLabel.textContent = showCameraMetaphor ? `角膜（鏡頭）` : `角膜（前表層）`;
+      if (corneaSub) corneaSub.textContent = showCameraMetaphor ? `雷射打磨處` : `決定前段屈光`;
+      if (retinaLabel) retinaLabel.textContent = showCameraMetaphor ? `視網膜（底片）` : `視網膜（感光層）`;
+      if (retinaSub) retinaSub.textContent = showCameraMetaphor ? `撐薄、退化風險區` : `眼軸拉長影響處`;
+    }
+
+    function setSymptomMode(mode) {
+      if (!symptomModes[mode]) return;
+      currentSymptom = mode;
+      const info = symptomModes[mode];
+
+      [`clear`, `floaters`, `flashes`, `curtain`].forEach(function (key) {
+        const btn = document.getElementById(`sym-btn-${key}`);
+        if (btn) btn.setAttribute(`aria-pressed`, key === mode ? `true` : `false`);
+      });
+
+      const floatersLayer = document.getElementById(`layer-floaters`);
+      const flashesLayer = document.getElementById(`layer-flashes`);
+      const curtainLayer = document.getElementById(`layer-curtain`);
+      const replayBtn = document.getElementById(`btn-replay-flash`);
+
+      if (floatersLayer) {
+        floatersLayer.style.display = mode === `floaters` ? `block` : `none`;
+        floatersLayer.classList.toggle(`active`, mode === `floaters`);
+      }
+      if (flashesLayer) {
+        flashesLayer.style.display = mode === `flashes` ? `block` : `none`;
+      }
+      if (curtainLayer) {
+        curtainLayer.style.display = mode === `curtain` ? `block` : `none`;
+      }
+      if (replayBtn) {
+        replayBtn.style.display = mode === `flashes` ? `inline-flex` : `none`;
+      }
+      if (mode === `flashes`) {
+        replayFlash();
+      }
+
+      const barLabel = document.getElementById(`vision-bar-label`);
+      const barChip = document.getElementById(`vision-bar-chip`);
+      const card = document.getElementById(`symptom-triage-card`);
+      const kicker = document.getElementById(`sym-card-kicker`);
+      const chip = document.getElementById(`sym-card-chip`);
+      const title = document.getElementById(`sym-card-title`);
+      const desc = document.getElementById(`sym-card-desc`);
+      const actionText = document.getElementById(`sym-action-text`);
+
+      if (barLabel) barLabel.textContent = info.barLabel;
+      if (barChip) {
+        barChip.textContent = info.barChip;
+        barChip.setAttribute(`data-status`, info.barChipStatus);
+      }
+      if (card) card.setAttribute(`data-status`, info.cardStatus);
+      if (kicker) kicker.textContent = info.kicker;
+      if (chip) {
+        chip.textContent = info.chip;
+        chip.setAttribute(`data-status`, info.barChipStatus);
+      }
+      if (title) title.textContent = info.title;
+      if (desc) desc.textContent = info.desc;
+      if (actionText) actionText.textContent = info.action;
+    }
+
+    function replayFlash() {
+      const arc = document.getElementById(`flash-arc-path`);
+      const bolt = document.getElementById(`flash-bolt-path`);
+      [arc, bolt].forEach(function (el) {
+        if (!el) return;
+        el.classList.remove(`triggered`);
+        void el.offsetWidth;
+        el.classList.add(`triggered`);
+      });
+    }
+
+    function renderChecklistUI() {
+      let doneCount = 0;
+      [1, 2, 3, 4].forEach(function (id) {
+        const checked = Boolean(appState.checklist[id]);
+        if (checked) doneCount += 1;
+        const input = document.getElementById(`chk-${id}`);
+        const card = document.getElementById(`card-chk-${id}`);
+        if (input) input.checked = checked;
+        if (card) card.classList.toggle(`checked`, checked);
+      });
+
+      const groupSelect = document.getElementById(`input-myopia-group`);
+      const examInput = document.getElementById(`input-exam-date`);
+      if (groupSelect) groupSelect.value = appState.myopiaGroup || ``;
+      if (examInput) examInput.value = appState.examNote || ``;
+
+      const progressChip = document.getElementById(`care-progress-chip`);
+      const rangeText = document.getElementById(`range-status-text`);
+      const progressFill = document.getElementById(`care-progress-fill`);
+
+      if (progressChip) {
+        progressChip.textContent = `已完成 ${doneCount} / 4 項`;
+        progressChip.setAttribute(`data-status`, doneCount === 4 ? `ok` : `info`);
+      }
+      if (rangeText) {
+        rangeText.textContent = doneCount === 4
+          ? `已達標：已進入完整護眼防護區間`
+          : `目標區間：完成全部 4 項基礎防護（尚餘 ${4 - doneCount} 項）`;
+      }
+      if (progressFill) {
+        const targetWidth = Math.round((doneCount / 4) * 588);
+        progressFill.setAttribute(`width`, String(targetWidth));
+        progressFill.setAttribute(`fill`, doneCount === 4 ? `var(--tertiary)` : `var(--primary)`);
+      }
+    }
+
+    async function persistState(statusMessage) {
+      const statusEl = document.getElementById(`save-status-text`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (statusEl) statusEl.textContent = statusMessage || `已自動保存檢核進度`;
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `目前僅於本頁暫存檢核狀態`;
+        }
+      } else if (statusEl) {
+        statusEl.textContent = statusMessage || `已更新檢核進度`;
+      }
+    }
+
+    function toggleChecklistItem(id, isChecked) {
+      appState.checklist[id] = Boolean(isChecked);
+      renderChecklistUI();
+      persistState(`已更新檢核項目並保存`);
+    }
+
+    function updatePersonalNote() {
+      const groupSelect = document.getElementById(`input-myopia-group`);
+      const examInput = document.getElementById(`input-exam-date`);
+      appState.myopiaGroup = groupSelect ? groupSelect.value : ``;
+      appState.examNote = examInput ? examInput.value : ``;
+      persistState(`已保存個人追蹤備忘`);
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認重設`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設檢核表`;
+      appState = {
+        checklist: { 1: false, 2: false, 3: false, 4: false },
+        myopiaGroup: ``,
+        examNote: ``
+      };
+      renderChecklistUI();
+      persistState(`已重設檢核表`);
+    }
+
+    function setupScrollReveals() {
+      const items = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(function (el) { el.classList.add(`visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach(function (el) { observer.observe(el); });
+    }
+
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      setupScrollReveals();
+      setEyeMode(`lasik`);
+      setSymptomMode(`clear`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.checklist && typeof saved.checklist === `object`) {
+              [1, 2, 3, 4].forEach(function (id) {
+                appState.checklist[id] = Boolean(saved.checklist[id]);
+              });
+            }
+            if (typeof saved.myopiaGroup === `string`) appState.myopiaGroup = saved.myopiaGroup;
+            if (typeof saved.examNote === `string`) appState.examNote = saved.examNote;
+          }
+        } catch (err) {
+          // Proceed with default empty state
+        }
+      }
+
+      renderChecklistUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
