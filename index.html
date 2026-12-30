@@ -1,131 +1,387 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-<meta charset="UTF-8">
-<title>夜尿原因自我評估</title>
-<style>
-body { font-family:"Noto Sans TC", Arial, sans-serif; background:#f5f7fa; padding:20px; }
-.container { max-width:1000px; margin:auto; background:#fff; padding:30px; border-radius:12px; }
-h1 { margin-bottom:5px; }
-h2 { border-left:6px solid #4a90e2; padding-left:10px; margin-top:35px; }
-.option-group { display:flex; flex-wrap:wrap; gap:12px; margin-top:12px; }
-.option-group label { display:flex; align-items:center; gap:6px; background:#f1f5fb; padding:8px 14px; border-radius:20px; cursor:pointer; font-size:15px; white-space:nowrap; }
-.option-group input { transform:scale(1.2); }
-button { margin-top:20px; padding:14px 26px; font-size:16px; background:#4a90e2; color:white; border:none; border-radius:8px; cursor:pointer; }
-.copy-btn { background:#34a853; margin-left:10px; }
-.result { margin-top:30px; padding:20px; background:#eef4ff; border-radius:10px; }
-@media print { button { display:none; } }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="健檢與健康問題衛教文章、檢驗解讀與風險評估工具索引">
+  <title>健康檢查與衛教總覽</title>
+  <style>
+    :root {
+      --ink: #183153;
+      --muted: #68768a;
+      --line: #dde5ef;
+      --paper: #ffffff;
+      --wash: #f4f7fb;
+      --blue: #315f9a;
+      --blue-soft: #eaf1fb;
+      --green: #2f7d69;
+      --shadow: 0 12px 35px rgba(24, 49, 83, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 0%, #edf5ff 0, transparent 24rem),
+        linear-gradient(180deg, #fbfdff 0, var(--wash) 100%);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 48px 0 64px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+    }
+
+    .intro {
+      max-width: 670px;
+      margin: 14px 0 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .count {
+      min-width: 112px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.78);
+      text-align: center;
+    }
+
+    .count strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .count span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    #search {
+      flex: 1;
+      min-width: 220px;
+      height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      padding: 0 14px;
+      color: var(--ink);
+      font: inherit;
+      outline: none;
+      box-shadow: 0 4px 18px rgba(24,49,83,.04);
+    }
+
+    #search:focus {
+      border-color: #87a7ce;
+      box-shadow: 0 0 0 3px rgba(49,95,154,.11);
+    }
+
+    #filter {
+      height: 46px;
+      max-width: 180px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      padding: 0 36px 0 12px;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      min-height: 145px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+      padding: 20px;
+      color: var(--ink);
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-3px);
+      border-color: #a9bdd7;
+      box-shadow: 0 16px 38px rgba(24,49,83,.13);
+      outline: none;
+    }
+
+    .card-tag {
+      align-self: flex-start;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      padding: 5px 9px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .card h2 {
+      margin: 14px 0 8px;
+      font-size: 18px;
+      line-height: 1.42;
+    }
+
+    .card p {
+      margin: auto 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .card[hidden] { display: none; }
+
+    .empty {
+      display: none;
+      grid-column: 1 / -1;
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+      padding: 32px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .shell { width: min(100% - 24px, 1180px); padding-top: 28px; }
+      header { grid-template-columns: 1fr; }
+      .count { display: none; }
+      .toolbar { align-items: stretch; flex-direction: column; }
+      #filter { max-width: none; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-<div class="container">
-<h1>🌙 夜尿反直覺自我評估</h1>
-<p>協助辨識目前夜尿最可能的影響機轉（非診斷）。</p>
-<form id="form">
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">Dr. Jimmy Health Education</p>
+        <h1>健康檢查與衛教總覽</h1>
+        <p class="intro">依檢驗、症狀與常見健檢問題整理的教育文章與評估工具。內容僅供健康資訊參考，不能取代個別化醫療診斷。</p>
+      </div>
+      <div class="count" aria-label="文章與工具數量">
+        <strong id="totalCount">0</strong>
+        <span>篇文章與工具</span>
+      </div>
+    </header>
 
-<h2>🚰 水份攝取時間錯位</h2>
-<div class="option-group">
-  <label><input type="checkbox" data-group="water"> 白天工作時常忘記喝水</label>
-  <label><input type="checkbox" data-group="water"> 一忙起來直到晚上才補水</label>
-  <label><input type="checkbox" data-group="water"> 晚上喝水讓我比較安心</label>
-  <label><input type="checkbox" data-group="water"> 睡前有固定補水習慣</label>
-  <label><input type="checkbox" data-group="water"> 白天喝水少但夜尿多</label>
-</div>
+    <div class="toolbar" role="search">
+      <input id="search" type="search" placeholder="搜尋疾病、檢驗或症狀" aria-label="搜尋文章">
+      <select id="filter" aria-label="依分類篩選">
+        <option value="all">全部分類</option>
+        <option value="心血管">心血管</option>
+        <option value="消化">消化與膽道</option>
+        <option value="代謝">代謝與血糖</option>
+        <option value="皮膚">皮膚</option>
+        <option value="頭頸">頭頸與耳鼻喉</option>
+        <option value="泌尿">泌尿與男性健康</option>
+        <option value="精神">精神與睡眠</option>
+        <option value="呼吸">肺部與呼吸</option>
+        <option value="妊娠">妊娠</option>
+      </select>
+    </div>
 
-<h2>🚨 膀胱過度警覺</h2>
-<div class="option-group">
-  <label><input type="checkbox" data-group="bladder"> 半夜尿量不多但一定要去</label>
-  <label><input type="checkbox" data-group="bladder"> 醒來就會想到尿</label>
-  <label><input type="checkbox" data-group="bladder"> 白天會先找廁所位置</label>
-  <label><input type="checkbox" data-group="bladder"> 緊張時尿意變明顯</label>
-  <label><input type="checkbox" data-group="bladder"> 上完仍覺得沒完全放鬆</label>
-</div>
+    <section class="grid" id="library" aria-live="polite">
+      <a class="card" data-category="心血管" href="10YearRiskCVDisease.html" data-search="心血管 風險 十年量表 血壓 抽菸 糖尿病">
+        <span class="card-tag">心血管</span><h2>10 年心血管風險測驗</h2><p>計算長期心血管風險並了解常見可改變因子。</p>
+      </a>
+      <a class="card" data-category="心血管" href="FunctionalCardiacMurmur.html" data-search="功能性 心雜音 生理性雜音 心臟超音波">
+        <span class="card-tag">心血管</span><h2>功能性心雜音</h2><p>區分良性心雜音與需要進一步評估的病理性雜音。</p>
+      </a>
+      <a class="card" data-category="心血管" href="PalpitationAtNight.html" data-search="夜間 心悸 心跳 高血壓">
+        <span class="card-tag">心血管</span><h2>夜間心悸與高血壓</h2><p>認識夜間心悸的可能原因、警訊與建議檢查。</p>
+      </a>
 
-<h2>🌙 睡眠斷裂／先醒後尿</h2>
-<div class="option-group">
-  <label><input type="checkbox" data-group="sleep"> 本來就容易醒</label>
-  <label><input type="checkbox" data-group="sleep"> 先醒來才想到要尿</label>
-  <label><input type="checkbox" data-group="sleep"> 假日夜尿次數變少</label>
-  <label><input type="checkbox" data-group="sleep"> 半夜醒來不易再睡</label>
-  <label><input type="checkbox" data-group="sleep"> 睡醒仍覺得沒休息到</label>
-</div>
+      <a class="card" data-category="消化" href="AGE_Management.html" data-search="腸胃炎 腹瀉 嘔吐 脫水 補水">
+        <span class="card-tag">消化與膽道</span><h2>腸胃炎照護與預防</h2><p>辨識症狀、預防脫水及了解就醫時機。</p>
+      </a>
+      <a class="card" data-category="消化" href="ColonicUlcer.html" data-search="大腸鏡 潰瘍 孤立性直腸潰瘍">
+        <span class="card-tag">消化與膽道</span><h2>孤立性直腸潰瘍</h2><p>大腸鏡發現潰瘍後的成因、症狀與照護重點。</p>
+      </a>
+      <a class="card" data-category="消化" href="Constipation.html" data-search="便秘 腸道 健康 排便">
+        <span class="card-tag">消化與膽道</span><h2>便秘與腸道健康</h2><p>從生活習慣與飲食認識便秘及改善方向。</p>
+      </a>
+      <a class="card" data-category="消化" href="GallStoneEducation.html" data-search="膽結石 胆囊 結石 一般常識">
+        <span class="card-tag">消化與膽道</span><h2>膽結石一般常識</h2><p>了解膽結石的盛行、症狀、處置與預防要點。</p>
+      </a>
+      <a class="card" data-category="消化" href="GallStoneOperation.html" data-search="膽囊結石 手術 評估 問卷">
+        <span class="card-tag">消化與膽道</span><h2>膽囊結石手術評估問卷</h2><p>整理手術評估所關注的症狀與臨床因素。</p>
+      </a>
 
-<h2>🔄 慢性疾病／體液重分配</h2>
-<div class="option-group">
-  <label><input type="checkbox" data-group="chronic"> 白天腳踝容易水腫</label>
-  <label><input type="checkbox" data-group="chronic"> 早上水腫會改善</label>
-  <label><input type="checkbox" data-group="chronic"> 躺下後尿量增加</label>
-  <label><input type="checkbox" data-group="chronic"> 有心臟、腎臟或代謝疾病</label>
-  <label><input type="checkbox" data-group="chronic"> 夜尿次數逐年增加</label>
-</div>
+      <a class="card" data-category="代謝" href="HOMA-IR.html" data-search="HOMA IR 胰島素阻抗 血糖">
+        <span class="card-tag">代謝與血糖</span><h2>認識 HOMA-IR 與胰島素阻抗</h2><p>血糖正常時也可能存在的代謝風險與改善方向。</p>
+      </a>
+      <a class="card" data-category="代謝" href="HighSugar.html" data-search="血糖600 高血糖 糖尿病 高滲透壓">
+        <span class="card-tag">代謝與血糖</span><h2>血糖 600 的警訊</h2><p>認識嚴重高血糖對身體造成的急性風險。</p>
+      </a>
+      <a class="card" data-category="代謝" href="TirzepatideGlobalView.html" data-search="猛健樂 tirzepatide 肥胖 減重 使用時機">
+        <span class="card-tag">代謝與血糖</span><h2>猛健樂：使用時機與長期影響</h2><p>以故事方式整理適用族群、禁忌、副作用與長期考量。</p>
+      </a>
+      <a class="card" data-category="代謝" href="TirzepatideMonitor.html" data-search="猛健樂 tirzepatide 用藥監測 問卷 副作用">
+        <span class="card-tag">代謝與血糖</span><h2>猛健樂用藥安全監測問卷</h2><p>記錄療效、副作用與使用期間需要注意的變化。</p>
+      </a>
+      <a class="card" data-category="代謝" href="TirzepatideSemaglutide.html" data-search="tirzepatide semaglutide GLP1 雙效 減重">
+        <span class="card-tag">代謝與血糖</span><h2>Tirzepatide 與減重藥物比較資料</h2><p>原始學術 PDF 轉頁版；可用瀏覽器內建搜尋閱讀。</p>
+      </a>
+      <a class="card" data-category="代謝" href="TirzepatideEffect2022.html" data-search="tirzepatide 2022 減重 體重 醫學 PDF">
+        <span class="card-tag">代謝與血糖</span><h2>Tirzepatide 2022 年研究資料</h2><p>保存完整頁面與圖表的學術 PDF 轉頁版。</p>
+      </a>
+      <a class="card" data-category="代謝" href="TirzepatideEffect.html" data-search="tirzepatide SURMOUNT 1 體組成 減重 PDF">
+        <span class="card-tag">代謝與血糖</span><h2>Tirzepatide 體組成研究資料</h2><p>SURMOUNT-1 體重減輕與體組成變化原始研究頁面。</p>
+      </a>
+      <a class="card" data-category="代謝" href="TPOAbScreen.html" data-search="甲狀腺 TPO 抗體 篩檢 慢性病 預防">
+        <span class="card-tag">代謝與血糖</span><h2>慢性疾病預防與生活指南</h2><p>危險因子、日常生活原則及健康管理重點。</p>
+      </a>
 
-<h2>🧠 壓力／神經系統未關機</h2>
-<div class="option-group">
-  <label><input type="checkbox" data-group="stress"> 睡前腦袋停不下來</label>
-  <label><input type="checkbox" data-group="stress"> 半夜醒來開始想事情</label>
-  <label><input type="checkbox" data-group="stress"> 對身體感覺特別敏感</label>
-  <label><input type="checkbox" data-group="stress"> 白天責任重很少放鬆</label>
-  <label><input type="checkbox" data-group="stress"> 夜尿後反而更清醒</label>
-</div>
+      <a class="card" data-category="皮膚" href="SkinProblem/SkinProblemGlobalView.html" data-search="皮膚 健診 總覽">
+        <span class="card-tag">皮膚</span><h2>健診皮膚問題總覽</h2><p>從紅斑、白斑、腫瘤、指甲到濕疹的快速導覽。</p>
+      </a>
+      <a class="card" data-category="皮膚" href="BenignSkinTumor.html" data-search="良性皮膚腫瘤 囊腫 痣 脂肪瘤">
+        <span class="card-tag">皮膚</span><h2>成人良性皮膚腫瘤與囊腫</h2><p>認識常見良性病變、判讀原則與就醫時機。</p>
+      </a>
+      <a class="card" data-category="皮膚" href="BenignSkinAdnexalTumor.html" data-search="皮膚附屬器 腫瘤 汗腺 毛囊">
+        <span class="card-tag">皮膚</span><h2>皮膚附屬器腫瘤</h2><p>從診斷、臨床表現到治療原則的完整整理。</p>
+      </a>
+      <a class="card" data-category="皮膚" href="Dermatitis.html" data-search="濕疹 皮膚炎 接觸性異位性皮膚炎">
+        <span class="card-tag">皮膚</span><h2>濕疹與皮膚炎全解析</h2><p>常見類型、症狀辨識與日常照護指南。</p>
+      </a>
+      <a class="card" data-category="皮膚" href="FacialErythema.html" data-search="臉部紅斑 酒糟鼻 蝶形紅斑 口周皮炎 類固醇">
+        <span class="card-tag">皮膚</span><h2>臉部紅斑原因與處理</h2><p>區分酒糟鼻、紅斑性疾病與口周皮炎，並注意類固醇風險。</p>
+      </a>
+      <a class="card" data-category="皮膚" href="SkinProblem/VitiligoDiagnosis.html" data-search="白斑 vitiligo 診斷 治療 2026">
+        <span class="card-tag">皮膚</span><h2>白斑病診斷與最新管理</h2><p>依病灶範圍整理診斷、治療分級與維持策略。</p>
+      </a>
+      <a class="card" data-category="皮膚" href="SkinProblem/VitilgoManagement.html" data-search="白斑 vitiligo 治療 管理">
+        <span class="card-tag">皮膚</span><h2>白斑病管理指南</h2><p>生活照護、治療選擇與復發預防的實用重點。</p>
+      </a>
+      <a class="card" data-category="皮膚" href="NailDisorder.html" data-search="指甲 指甲變色 真菌灰指甲 指甲疾病">
+        <span class="card-tag">皮膚</span><h2>指甲健康衛教手冊</h2><p>常見指甲疾病、日常保養及就醫警訊。</p>
+      </a>
 
-<button type="button" onclick="calculate()">📊 產生分析報告</button>
-<button type="button" class="copy-btn" onclick="copyReport()">📋 複製報告</button>
-<button type="button" onclick="window.print()">🖨️ 列印報告</button>
-<button type="button" onclick="sendEmailToSelf()">📧 寄給自己</button>
+      <a class="card" data-category="頭頸" href="HeadAndNeck/CentralVertigo.html" data-search="眩暈 頭暈 中樞性 頭暈症狀 HINTS">
+        <span class="card-tag">頭頸與耳鼻喉</span><h2>頭暈與中樞性眩暈</h2><p>辨識危險性頭暈、HINTS 評估與緊急就醫警訊。</p>
+      </a>
+      <a class="card" data-category="頭頸" href="HeadAndNeck/SleepApneaWithVentilator.html" data-search="睡眠呼吸中止 打呼 呼吸器 心臟血管">
+        <span class="card-tag">頭頸與耳鼻喉</span><h2>睡眠呼吸中止與呼吸器</h2><p>了解健康風險、治療原理及持續使用呼吸器的挑戰。</p>
+      </a>
+      <a class="card" data-category="頭頸" href="HeadAndNeck/ToothDefectEffect.html" data-search="缺牙 牙齒 咀嚼 口腔健康">
+        <span class="card-tag">頭頸與耳鼻喉</span><h2>缺牙真的只是少一顆牙嗎？</h2><p>整理缺牙後咀嚼、骨骼與生活品質的可能變化。</p>
+      </a>
+      <a class="card" data-category="頭頸" href="ItchingEar.html" data-search="耳癢 外耳道 耳朵 清潔">
+        <span class="card-tag">頭頸與耳鼻喉</span><h2>外耳道癢的原因與照護</h2><p>辨識常見成因、正確清潔方式與就醫時機。</p>
+      </a>
 
-</form>
+      <a class="card" data-category="泌尿" href="PSA_FreePSA_PHI.html" data-search="PSA free PSA PHI 前列腺 篩檢">
+        <span class="card-tag">泌尿與男性健康</span><h2>PSA、Free PSA 與 PHI</h2><p>一次理解前列腺檢驗指標、比率與臨床建議。</p>
+      </a>
+      <a class="card" data-category="泌尿" href="UrineOccult.html" data-search="尿潛血 血尿 尿液檢查 腎臟">
+        <span class="card-tag">泌尿與男性健康</span><h2>尿潛血是什麼問題？</h2><p>了解尿潛血的常見原因、後續檢查與就醫警訊。</p>
+      </a>
 
-<div id="result" class="result" style="display:none;"></div>
+      <a class="card" data-category="精神" href="MentalProblem/AcuteStressReaction1.html" data-search="急性精神反應 幻聽 妄想 失眠 精神疾病">
+        <span class="card-tag">精神與睡眠</span><h2>急性精神反應與幻聽妄想</h2><p>認識突發性精神症狀、失眠警訊與家人應對原則。</p>
+      </a>
 
-<script>
-let reportText = "";
+      <a class="card" data-category="呼吸" href="LowDoseCTInterpretation.html" data-search="肺結節 低劑量電腦斷層 LDCT Lung-RADS 肺癌">
+        <span class="card-tag">肺部與呼吸</span><h2>低劑量電腦斷層與肺結節</h2><p>閱讀 Lung-RADS 分級、追蹤意義及是否需要手術。</p>
+      </a>
 
-function calculate() {
-  const groups = ["water","bladder","sleep","chronic","stress"];
-  const labels = {
-    water:"水份攝取時間錯位",
-    bladder:"膀胱過度警覺",
-    sleep:"睡眠斷裂／先醒後尿",
-    chronic:"慢性疾病／體液重分配",
-    stress:"壓力／神經系統未關機"
-  };
-  let scores = {}, total=0;
-  groups.forEach(g => {
-    scores[g] = document.querySelectorAll(`input[data-group="${g}"]:checked`).length;
-    total += scores[g];
-  });
-  let html="<h2>📈 夜尿原因可能性分析</h2>";
-  reportText = "夜尿原因方向性評估結果：\n";
-  groups.forEach(g=>{
-    const p = total===0?0:Math.round(scores[g]/total*100);
-    html+=`<p><strong>${labels[g]}</strong>：${p}%</p>`;
-    reportText+=`${labels[g]}：${p}%\n`;
-  });
-  reportText+="\n（此為方向性分析，非正式醫療診斷）";
-  document.getElementById("result").innerHTML = html;
-  document.getElementById("result").style.display="block";
-}
+      <a class="card" data-category="妊娠" href="PregnancyPlamErythema.html" data-search="懷孕 手掌紅 肝臟 妊娠掌紅斑">
+        <span class="card-tag">妊娠</span><h2>手掌變紅：肝臟或懷孕？</h2><p>辨識妊娠掌紅斑與肝臟或其他疾病的可能原因。</p>
+      </a>
 
-function copyReport() {
-  if(!reportText){ alert("請先產生分析報告"); return; }
-  navigator.clipboard.writeText(reportText)
-    .then(()=>alert("分析報告已複製，可直接貼入病歷或紀錄"));
-}
+      <div class="empty" id="empty">沒有符合條件的文章或工具。</div>
+    </section>
 
-function sendEmailToSelf() {
-  if(!reportText){ alert("請先產生分析報告"); return; }
-  const recipient = prompt("請輸入你的 Email"); 
-  if(!recipient) return;
+    <footer>本站內容依目前專案檔案整理；學術 PDF 轉頁版的標題與連結以原始頁面為準。</footer>
+  </main>
 
-  fetch("WEB_APP_URL", { // ← 替換成你的 Apps Script Web App URL
-    method:"POST",
-    body: JSON.stringify({to:recipient, report:reportText}),
-    headers: {"Content-Type":"application/json"}
-  })
-  .then(res=>res.text())
-  .then(r=>alert("分析報告已寄出！"))
-  .catch(e=>alert("寄信失敗，請檢查網路或 Apps Script 設定"));
-}
-</script>
+  <script>
+    const search = document.getElementById("search");
+    const filter = document.getElementById("filter");
+    const cards = Array.from(document.querySelectorAll(".card"));
+    const empty = document.getElementById("empty");
+
+    document.getElementById("totalCount").textContent = cards.length;
+
+    function updateLibrary() {
+      const term = search.value.trim().toLowerCase();
+      const category = filter.value;
+      let visible = 0;
+
+      cards.forEach(card => {
+        const matchesCategory = category === "all" || card.dataset.category === category;
+        const matchesText = !term || (card.textContent + " " + card.dataset.search).toLowerCase().includes(term);
+        const show = matchesCategory && matchesText;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+
+      empty.style.display = visible === 0 ? "block" : "none";
+    }
+
+    search.addEventListener("input", updateLibrary);
+    filter.addEventListener("change", updateLibrary);
+  </script>
 </body>
 </html>
